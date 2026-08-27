@@ -1,0 +1,29 @@
+1. https://www.nadiaglobal.com/construction-recruitment/
+2. https://capstone-solutions.com/service/construction-recruitment-company/
+3. https://tiger-recruitment.com/ae/
+4. https://transguardgroup.com/contact-us/
+5. https://www.michaelpage.ae/contact-us/dubai-office
+6. https://www.bluestonemanpower.com/contact/
+
+
+
+docker run --name docker-mysql -e MYSQL_ROOT_PASSWORD=password -e MYSQL-DATABASE=traveldb -e MYSQL_USER=user -e MYSQL_PASSWORD=password -p 3307:3306 -d mysql:8.0 --default-authentication-plugin=mysql_native_password
+docker exec -it docker-mysql mysql -u user -ppassword
+CREATE DATABASE traveldb;
+
+docker build -t travelapp .
+
+docker network create travel-network
+docker network connect travel-network docker-mysql
+docker rm -f final-app
+docker run -d --name final-app --network travel-network -p 8091:8091 travelapp
+
+docker exec -it docker-mysql mysql -u user -ppassword
+docker tag travelapp mahfuz101/travelapp
+docker push mahfuz101/travelapp
+
+
+1. docker pull mahfuz101/travelapp
+2. docker run --name docker-mysql -e MYSQL_ROOT_PASSWORD=password -e MYSQL-DATABASE=traveldb -e MYSQL_USER=user -e MYSQL_PASSWORD=password -p 3306:3306 -d mysql:8 --default-authentication-plugin=mysql_native_password
+3. docker run -p 8091:8091 --name final-app --link docker-mysql:mysql travelapp
+

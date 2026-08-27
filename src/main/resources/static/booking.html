@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width,initial-scale=1">
+		<title>George Travel | Cab Booking</title>
+		<link rel="stylesheet" href="styles.css">
+	</head>
+
+	<body>
+		<nav>
+			<a href="booking.html">Book Cab</a>
+			<a href="fare.html">Calculate Fare</a>
+		</nav>
+		<main>
+			<h1>Book Cab</h1>
+			<p>Passenger and journey details</p>
+			<form id="booking-form">
+				<div class="grid">
+					<label>Full name<input name="passengerName" required placeholder="Alex Morgan"></label>
+					<label>Phone<input name="phone" required placeholder="+971 50 000 0000"></label>
+					<label>Email<input name="email" type="email" required placeholder="alex@example.com"></label>
+					<label>Cab type<select name="cabType">
+						<option>MINI</option>
+						<option selected>SEDAN</option>
+						<option>SUV</option>
+					</select></label>
+				</div>
+				<label>Pickup location<input name="pickupLocation" required placeholder="Dubai Marina"></label>
+				<label>Drop-off location<input name="dropoffLocation" required placeholder="Dubai International Airport"></label>
+				<button type="submit">Book Cab</button>
+			</form>
+			<div id="result" role="status"></div>
+		</main>
+		<script src="booking.js"></script>
+	</body>
+</html>

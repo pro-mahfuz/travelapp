@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width,initial-scale=1">
+		<title>George Travel | Calculate Fare</title>
+		<link rel="stylesheet" href="styles.css">
+	</head>
+	<body>
+		<nav>
+			<a href="booking.html">Book Cab</a>
+			<a href="fare.html">Calculate Fare</a>
+		</nav>
+		<main>
+			<h1>Calculate Fare</h1>
+			<p>Enter the booking reference, journey distance, and price per kilometre.</p>
+			<form id="fare-form">
+				<label>Booking reference<input name="bookingReference" required placeholder="1"></label>
+				<label>Distance (km)<input name="distanceKm" type="number" min="0.1" step="0.1" required placeholder="18.5"></label>
+				<label>Price per km<input name="pricePerKm" type="number" min="0.01" step="0.01" required placeholder="1.80"></label>
+				<button type="submit">Calculate Fare</button>
+			</form>
+			<div id="result" role="status"></div>
+		</main>
+		<script src="fare.js"></script>
+	</body>
+</html>

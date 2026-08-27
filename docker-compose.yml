@@ -1,0 +1,31 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: docker-mysql
+    environment:
+      MYSQL_DATABASE: traveldb
+      MYSQL_USER: user
+      MYSQL_PASSWORD: password
+      MYSQL_ROOT_PASSWORD: password
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot_password"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    ports:
+      - "8091:8091"
+    environment:
+      DB_URL: jdbc:mysql://docker-mysql:3306/traveldb?serverTimezone=UTC
+      DB_USERNAME: user
+      DB_PASSWORD: password
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+volumes:
+  mysql-data:
